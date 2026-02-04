@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth_service_deployment
+  labels:
+    app: auth_service_backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth_service_backend
+  template:
+    metadata:
+      name: auth_service
+      labels:
+        app: auth_service_backend
+    spec:
+      containers:
+        - name: auth_service
+          image: auth_service
+          ports:
+            - containerPort: 8500
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: PORT
+                  name: auth_service_cm
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  key: DATABASE_URL
+                  name: auth_service_secret
+            - name: DATABASE_NAME
+              valueFrom:
+                secretKeyRef:
+                  key: DATABASE_NAME
+                  name: auth_service_secret
+            - name: TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  key: TOKEN_SECRET
+                  name: auth_service_secret
+            - name: URL_SHORTNER_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  key: URL_SHORTNER_SERVICE_TOKEN
+                  name: auth_service_secret
