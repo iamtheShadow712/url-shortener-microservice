@@ -36,3 +36,4 @@ tests
 
 # Docker files themselves (optional)
 docker-compose.yml
+k8s
